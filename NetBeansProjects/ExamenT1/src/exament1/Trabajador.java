@@ -37,12 +37,22 @@ public class Trabajador {
     }
 
     private void validarDocumento() {
-        if (tipoDocumento.equalsIgnoreCase("DNI") && numeroDocumento.length() != 8) {
-            throw new IllegalArgumentException("DNI debe tener 8 dígitos");
-        }
-        if (tipoDocumento.equalsIgnoreCase("CE") && numeroDocumento.length() != 11) {
-            throw new IllegalArgumentException("CE debe tener 11 dígitos");
-        }
+         switch (tipoDocumento.toUpperCase()) {
+        case "DNI":
+            if (numeroDocumento.length() != 8)
+                throw new IllegalArgumentException("DNI debe tener 8 dígitos");
+            break;
+
+        case "CE":
+            if (numeroDocumento.length() != 11)
+                throw new IllegalArgumentException("CE debe tener 11 dígitos");
+            break;
+
+        default:
+            throw new IllegalArgumentException("Tipo de documento inválido");
+    }
+
+    throw new IllegalArgumentException("Documento inválido");
     }
 
     public double calcularPension() {
@@ -55,25 +65,22 @@ public class Trabajador {
         }
     }
 
-    // 🎁 Bonos con lógica correcta
+
     public double calcularBonos() {
         double bono = 0;
 
-        // SOLO régimen 728 recibe beneficios
         if (regimen.equalsIgnoreCase("728")) {
-            if (tieneHijos) bono += 100;      // asignación familiar
-            if (trabajaNoche) bono += 150;    // bono nocturno
+            if (tieneHijos) bono += 100;    
+            if (trabajaNoche) bono += 150;    
         }
 
         return bono;
     }
 
-    // 🧮 Sueldo final inteligente
     public double calcularSueldoFinal() {
         return sueldo - calcularPension() + calcularBonos();
     }
 
-    @Override
     public String toString() {
         return "ID: " + id +
                " | Nombre: " + nombre +
